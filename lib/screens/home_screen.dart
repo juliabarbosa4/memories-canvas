@@ -3,6 +3,7 @@ import '../models/memory.dart';
 import '../services/storage_service.dart';
 import 'add_memory_screen.dart';
 import 'detail_screen.dart';
+import '../widgets/memory_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -90,39 +91,15 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildList() {
+ Widget _buildList() {
     return ListView.builder(
       padding: const EdgeInsets.all(12),
       itemCount: _memories.length,
       itemBuilder: (context, index) {
         final memory = _memories[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            contentPadding: const EdgeInsets.all(12),
-            leading: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: memory.imageBase64.isNotEmpty
-                  ? Image.memory(
-                      memory.imageBytes,
-                      width: 60,
-                      height: 60,
-                      fit: BoxFit.cover,
-                    )
-                  : const Icon(Icons.image, size: 60),
-            ),
-            title: Text(
-              memory.title,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            subtitle: Text(
-              '${memory.date.day.toString().padLeft(2, '0')}/'
-              '${memory.date.month.toString().padLeft(2, '0')}/'
-              '${memory.date.year}',
-            ),
-            onTap: () => _goToDetailScreen(memory),
-          ),
+        return MemoryCard(
+          memory: memory,
+          onTap: () => _goToDetailScreen(memory),
         );
       },
     );
